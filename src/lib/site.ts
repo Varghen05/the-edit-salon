@@ -6,7 +6,7 @@ export const site = {
   descriptor: "UNISEX SALON",
   tagline: "WHERE ELEGANCE BEGINS!",
   owners: ["Rekha", "Saranya"],
-  domain: "https://theeditsalonkochi.com", // TODO: confirm exact domain + TLD
+  domain: "https://theeditsalonkochi.com",
 
   // Original master logo supplied by the owners. Use as-is: never redraw or rearrange.
   logo: "/logo.svg",
