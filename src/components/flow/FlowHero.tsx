@@ -35,7 +35,8 @@ export default function FlowHero({ logoSvg }: { logoSvg: string }) {
 
         gsap
           .timeline({ scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: 1 } })
-          .to(".fh-copy", { yPercent: -14, opacity: 0, ease: "none" }, 0)
+          .to(".fh-copy", { yPercent: -14, ease: "none", duration: 1 }, 0)
+          .to(".fh-copy", { opacity: 0, ease: "none", duration: 0.45 }, 0.55)
           .to(".fh-logo-wrap", { scale: 0.92, ease: "none" }, 0);
       });
       // Depth: logo, headline and silk move by different amounts with the pointer
@@ -112,10 +113,10 @@ export default function FlowHero({ logoSvg }: { logoSvg: string }) {
       </div>
 
       {/* info strip with the live opening countdown */}
-      <div className="fh-in relative z-10 mx-4 mt-2 mb-5 hidden w-[calc(100%-2rem)] max-w-[1080px] items-center justify-between self-center rounded-[30px] py-3 pr-20 pl-8 text-sm text-silver/75 glass md:flex">
+      <div className="fh-in relative z-10 mx-4 mt-2 mb-5 hidden w-[calc(100%-2rem)] max-w-[1080px] items-center justify-between self-center rounded-[30px] py-3.5 pr-20 pl-8 text-[0.95rem] text-silver panel-solid md:flex">
         <div className="space-y-1.5">
           <p className="text-silver">Providence Square · Pukkattupady, Kochi</p>
-          <p>Unisex · Hair · Skin · Beauty · Nails · Grooming</p>
+          <p className="text-silver/80">Unisex · Hair · Skin · Beauty · Nails · Grooming</p>
         </div>
         <OpeningCountdown target={site.grandOpening} />
       </div>

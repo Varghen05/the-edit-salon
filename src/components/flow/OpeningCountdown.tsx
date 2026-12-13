@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { site } from "@/lib/site";
 
 function useTimeLeft(target: string) {
   const [left, setLeft] = useState<number | null>(null);
@@ -48,10 +49,22 @@ export default function OpeningCountdown({ target, compact }: { target: string; 
   if (left === null) return null;
 
   if (left === 0) {
+    // After the opening: show whether the salon is open right now, in India time
+    const hour = Number(new Intl.DateTimeFormat("en-GB", { hour: "2-digit", hourCycle: "h23", timeZone: "Asia/Kolkata" }).format(new Date()));
+    const open = hour >= site.openHour && hour < site.closeHour;
     return (
-      <p className="flex items-center gap-2 text-silver">
-        <span className="h-2 w-2 animate-pulse rounded-full bg-rose" /> Now open · Book your visit
-      </p>
+      <div className={`flex items-center gap-4 ${compact ? "panel-solid flex-col rounded-3xl px-6 py-4" : ""}`}>
+        <span
+          className={`flex items-center gap-2.5 rounded-full px-4 py-2 text-sm font-semibold whitespace-nowrap ${open ? "bg-[#1f7a4d] text-white" : "bg-[#f1c9a9] text-[#2a1530]"}`}
+        >
+          <span className={`h-2.5 w-2.5 rounded-full ${open ? "animate-pulse bg-[#8dffc0]" : "bg-[#8a4a2a]"}`} />
+          {open ? "Open now" : "Closed now"}
+        </span>
+        <span className={compact ? "text-center" : "text-left"}>
+          <span className="block font-medium text-silver">{site.hours[0].time}</span>
+          <span className="block text-xs text-silver/80">All days · {open ? "Walk in or book" : "Book for your visit"}</span>
+        </span>
+      </div>
     );
   }
 

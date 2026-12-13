@@ -22,7 +22,6 @@ const links = [
 export default function FlowNav() {
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("");
   const bar = useRef<HTMLSpanElement>(null);
 
@@ -31,7 +30,6 @@ export default function FlowNav() {
     let last = window.scrollY;
     const onScroll = () => {
       const y = window.scrollY;
-      setScrolled(y > 30);
       if (Math.abs(y - last) > 8) {
         setHidden(y > last && y > 240);
         last = y;
@@ -83,9 +81,7 @@ export default function FlowNav() {
       >
         <nav
           aria-label="Main"
-          className={`glass relative mx-auto flex h-[60px] max-w-[1180px] items-center justify-between gap-3 rounded-full pr-1.5 pl-3 transition-colors duration-500 sm:h-[68px] sm:pl-5 ${
-            scrolled || open ? "bg-[rgb(var(--scrim)/0.72)]" : ""
-          }`}
+          className="panel-solid relative mx-auto flex h-[60px] max-w-[1180px] items-center justify-between gap-3 rounded-full pr-1.5 pl-3 sm:h-[68px] sm:pl-5"
         >
           <a
             href="#top"
@@ -105,7 +101,7 @@ export default function FlowNav() {
               <span className="block text-[0.74rem] font-medium tracking-[0.34em] text-silver">
                 THE EDIT
               </span>
-              <span className="mt-1 hidden text-[0.5rem] tracking-[0.4em] text-silver/50 sm:block">
+              <span className="mt-1 hidden text-[0.55rem] tracking-[0.36em] text-silver/80 sm:block">
                 UNISEX SALON
               </span>
             </span>
@@ -119,8 +115,8 @@ export default function FlowNav() {
                   aria-current={active === l.id ? "true" : undefined}
                   className={`relative block rounded-full px-4 py-2.5 text-[0.9rem] transition-colors duration-300 hover:text-silver ${
                     active === l.id
-                      ? "bg-silver/10 text-silver"
-                      : "text-silver/65"
+                      ? "bg-silver/15 font-medium text-silver"
+                      : "text-silver/90"
                   }`}
                 >
                   {l.label}
@@ -208,7 +204,7 @@ export default function FlowNav() {
             transitionDelay: open ? "520ms" : "0ms",
           }}
         >
-          <div className="text-sm leading-relaxed text-silver/65">
+          <div className="text-sm leading-relaxed text-silver/90">
             <p className="text-silver">
               Providence Square, Pukkattupady, Kochi
             </p>

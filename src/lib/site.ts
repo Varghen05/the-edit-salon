@@ -29,6 +29,9 @@ export const site = {
   instagram: "", // TODO: full URL
   facebook: "", // TODO: full URL
 
+  // The same hours as numbers (24h, India time), used for the live "Open now" badge
+  openHour: 10,
+  closeHour: 21,
   hours: [{ days: "Monday – Sunday", time: "10:00 AM – 9:00 PM" }],
   timeSlots: ["10 AM – 12 PM", "12 PM – 2 PM", "2 PM – 4 PM", "4 PM – 6 PM", "6 PM – 8 PM", "8 PM – 9 PM"],
 
