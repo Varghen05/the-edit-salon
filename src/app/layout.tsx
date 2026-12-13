@@ -60,10 +60,6 @@ const jsonLd = {
 // Picks day or night before first paint: the visitor's saved choice, otherwise the local time.
 const themeScript = `(function(){try{var t=localStorage.getItem('theedit-theme');if(t!=='day'&&t!=='night'){var h=new Date().getHours();t=h>=6&&h<18?'day':'night'}document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='night'}})()`;
 
-// Season by month (Dec-Feb winter, Mar-May summer, Jun-Sep monsoon, Oct-Nov festive).
-// Add ?season=rainy (or summer, winter, festive) to the address to preview another one.
-const seasonScript = `(function(){var q=new URLSearchParams(location.search).get('season'),m=new Date().getMonth();document.documentElement.dataset.season=['winter','summer','rainy','festive'].indexOf(q)>-1?q:(m===11||m<2?'winter':m<5?'summer':m<9?'rainy':'festive')})()`;
-
 const jsFlag = `document.documentElement.classList.add('js')`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -71,7 +67,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={`${playfair.variable} ${inter.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        <script dangerouslySetInnerHTML={{ __html: seasonScript }} />
         <script dangerouslySetInnerHTML={{ __html: jsFlag }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </head>

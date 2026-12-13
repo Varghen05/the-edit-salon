@@ -7,7 +7,6 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Ribbon from "../three/Ribbon";
 import Logo3D from "../three/Logo3D";
 import OpeningCountdown from "./OpeningCountdown";
-import SeasonBadge from "./SeasonBadge";
 import { ArrowUpRight } from "../icons";
 import { site } from "@/lib/site";
 
@@ -99,11 +98,7 @@ export default function FlowHero({ logoSvg }: { logoSvg: string }) {
 
         <p className="fh-in mt-8 text-[0.7rem] font-medium tracking-[0.5em] text-silver/70">{site.tagline}</p>
 
-        <div className="fh-in mt-6">
-          <SeasonBadge />
-        </div>
-
-        <div className="fh-in mt-6 flex flex-wrap justify-center gap-3">
+        <div className="fh-in mt-9 flex flex-wrap justify-center gap-3">
           <a href="#book" className="btn btn-solid">
             Book an appointment <ArrowUpRight className="h-4 w-4" />
           </a>
