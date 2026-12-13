@@ -29,9 +29,8 @@ export const site = {
   instagram: "", // TODO: full URL
   facebook: "", // TODO: full URL
 
-  // TODO: sample hours from the prototype, confirm with the owners.
-  hours: [{ days: "Monday – Sunday", time: "10:00 AM – 8:00 PM" }],
-  timeSlots: ["10 AM – 12 PM", "12 PM – 2 PM", "2 PM – 4 PM", "4 PM – 6 PM", "6 PM – 8 PM"],
+  hours: [{ days: "Monday – Sunday", time: "10:00 AM – 9:00 PM" }],
+  timeSlots: ["10 AM – 12 PM", "12 PM – 2 PM", "2 PM – 4 PM", "4 PM – 6 PM", "6 PM – 8 PM", "8 PM – 9 PM"],
 
   // Invitation artwork shows both 10:00 AM and 12:00 PM. TODO: confirm the time.
   grandOpening: "2026-12-12T10:00:00+05:30",
