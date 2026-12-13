@@ -9,6 +9,7 @@ import { site, whatsappLink } from "@/lib/site";
 const links = [
   { href: "#services", id: "services", label: "Services" },
   { href: "#founders", id: "founders", label: "Founders" },
+  { href: "#opening", id: "opening", label: "Opening" },
   { href: "#studio", id: "studio", label: "Studio" },
   { href: "#menu", id: "menu", label: "Menu" },
   { href: "#contact", id: "contact", label: "Visit" },
