@@ -65,7 +65,6 @@ export default function CtaFooter({ logoSvg }: { logoSvg: string }) {
 
         <div className="flex flex-col items-center justify-between gap-3 py-8 text-xs text-silver/40 md:flex-row">
           <p>© 2026 THE EDIT Unisex Salon · Pukkattupady, Kochi</p>
-          <p>Photography: Unsplash (free licence)</p>
         </div>
       </div>
     </footer>

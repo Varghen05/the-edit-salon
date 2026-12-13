@@ -130,7 +130,6 @@ export default function DepthGallery() {
         <span className="dg-bar block h-full origin-left scale-x-0 bg-rose" />
       </div>
 
-      <p className="absolute right-5 bottom-4 z-10 text-[0.65rem] text-silver/35">Photos: Unsplash</p>
     </section>
   );
 }
