@@ -114,6 +114,44 @@ html[data-theme="day"] .fireflies {
   display: none;
 }
 
+/* Season colours: they tint the soft light behind the sections */
+html[data-season="winter"] {
+  --blob-a: #3b3566;
+  --blob-b: #56527f;
+}
+html[data-season="summer"] {
+  --blob-a: #7a4320;
+  --blob-b: #94602a;
+}
+html[data-season="rainy"] {
+  --blob-a: #1f4a55;
+  --blob-b: #2f5670;
+}
+html[data-season="festive"] {
+  --blob-a: #6d2a2a;
+  --blob-b: #94552a;
+}
+html[data-theme="day"][data-season="winter"] {
+  --blob-a: #cfdcf8;
+  --blob-b: #e3cdf2;
+}
+html[data-theme="day"][data-season="summer"] {
+  --blob-a: #ffdf9a;
+  --blob-b: #ffc7a0;
+}
+html[data-theme="day"][data-season="rainy"] {
+  --blob-a: #bfe3e0;
+  --blob-b: #c3d4ee;
+}
+html[data-theme="day"][data-season="festive"] {
+  --blob-a: #ffc9a8;
+  --blob-b: #f4b0b8;
+}
+/* fireflies stay in during the monsoon */
+html[data-season="rainy"] .fireflies {
+  display: none;
+}
+
 /* Circular reveal when switching theme: the new theme grows out from the toggle */
 ::view-transition-old(root),
 ::view-transition-new(root) {

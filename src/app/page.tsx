@@ -2,6 +2,7 @@ import SmoothScroll from "@/components/motion/SmoothScroll";
 import WhatsAppFab from "@/components/WhatsAppFab";
 import Fireflies from "@/components/flow/Fireflies";
 import OpeningDay from "@/components/flow/OpeningDay";
+import Season from "@/components/flow/Season";
 import FlowNav from "@/components/flow/FlowNav";
 import FlowHero from "@/components/flow/FlowHero";
 import ServiceRing from "@/components/flow/ServiceRing";
@@ -21,6 +22,7 @@ export default async function Home() {
     <>
       <SmoothScroll />
       <Fireflies />
+      <Season />
       <FlowNav />
       <main className="relative">
         <FlowHero logoSvg={logoSvg} />
