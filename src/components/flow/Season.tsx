@@ -7,16 +7,46 @@ export type SeasonName = "winter" | "summer" | "rainy" | "festive";
 type P = { x: number; y: number; z: number; ph: number; sp: number };
 
 // how many pieces each season draws on a wide screen (phones get about half)
-const COUNT: Record<SeasonName, number> = { winter: 80, summer: 30, rainy: 150, festive: 42 };
+const COUNT: Record<SeasonName, number> = { winter: 55, summer: 30, rainy: 150, festive: 42 };
 
 /**
  * The weather over the whole page, chosen by the time of year:
- *  winter (Dec-Feb)  soft drifting snow and twinkling stars
+ *  winter (Dec-Feb)  six-armed snowflakes that sway and turn as they fall
  *  summer (Mar-May)  a warm sun glow and yellow kanikkonna petals
  *  rainy  (Jun-Sep)  monsoon rain with ripples where it lands
  *  festive (Oct-Nov) lamp embers rising with a warm flicker
  * Colours adjust for day and night. Nothing moves if the visitor prefers reduced motion.
  */
+/** One six-armed snowflake, drawn once and then stamped many times. */
+function flake(color: string, glow: string) {
+  const c = document.createElement("canvas");
+  c.width = c.height = 96;
+  const g = c.getContext("2d")!;
+  g.translate(48, 48);
+  g.strokeStyle = color;
+  g.lineCap = "round";
+  g.shadowColor = glow;
+  g.shadowBlur = 6;
+  for (let arm = 0; arm < 6; arm++) {
+    g.lineWidth = 4.5;
+    g.beginPath();
+    g.moveTo(0, 0);
+    g.lineTo(0, -40);
+    g.stroke();
+    // two pairs of side branches on every arm
+    g.lineWidth = 3.4;
+    for (const [at, len] of [[18, 12], [30, 8]]) {
+      g.beginPath();
+      g.moveTo(-len * 0.8, -at - len * 0.7);
+      g.lineTo(0, -at);
+      g.lineTo(len * 0.8, -at - len * 0.7);
+      g.stroke();
+    }
+    g.rotate(Math.PI / 3);
+  }
+  return c;
+}
+
 export default function Season() {
   const ref = useRef<HTMLCanvasElement>(null);
 
@@ -39,6 +69,8 @@ export default function Season() {
     resize();
     window.addEventListener("resize", resize);
 
+    const snowNight = flake("#f4f8ff", "rgba(190,215,255,0.9)");
+    const snowDay = flake("#6f93cc", "rgba(140,175,230,0.55)");
     let season: SeasonName | "" = "";
     let parts: P[] = [];
     const ripples: { x: number; y: number; age: number }[] = [];
@@ -67,27 +99,22 @@ export default function Season() {
       const t = time / 1000;
 
       if (season === "winter") {
-        ctx.fillStyle = day ? "#8fa9d6" : "#eef4ff";
-        parts.forEach((p, i) => {
-          p.y += p.z * p.sp * 0.8 * dt;
-          p.x += Math.sin(t * p.sp + p.ph) * 0.35 * dt;
-          if (p.y > h + 6) {
-            p.y = -6;
+        const sprite = day ? snowDay : snowNight;
+        parts.forEach((p) => {
+          // nearer flakes are bigger and fall faster; each sways and slowly turns as it drops
+          p.y += p.z * p.sp * 0.75 * dt;
+          p.x += Math.sin(t * p.sp * 0.8 + p.ph) * 0.55 * p.z * dt;
+          if (p.y > h + 20) {
+            p.y = -20;
             p.x = Math.random() * w;
           }
-          const r = 1 + p.z * 2.4;
-          ctx.globalAlpha = 0.35 + p.z * 0.5;
-          ctx.beginPath();
-          if (i % 11 === 0) {
-            // now and then a twinkling four-point star
-            const s = r * 3 * (0.6 + 0.4 * Math.sin(t * 2.4 + p.ph));
-            ctx.moveTo(p.x, p.y - s);
-            ctx.quadraticCurveTo(p.x, p.y, p.x + s, p.y);
-            ctx.quadraticCurveTo(p.x, p.y, p.x, p.y + s);
-            ctx.quadraticCurveTo(p.x, p.y, p.x - s, p.y);
-            ctx.quadraticCurveTo(p.x, p.y, p.x, p.y - s);
-          } else ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
-          ctx.fill();
+          const size = 7 + p.z * p.z * 22;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.ph + t * 0.35 * (p.sp - 1));
+          ctx.globalAlpha = 0.35 + p.z * 0.55;
+          ctx.drawImage(sprite, -size / 2, -size / 2, size, size);
+          ctx.restore();
         });
       } else if (season === "summer") {
         // a breathing sun glow in the top corner
