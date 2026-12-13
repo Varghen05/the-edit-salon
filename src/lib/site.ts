@@ -23,8 +23,8 @@ export const site = {
   mapsQuery: "The Edit Salon, 1st Floor, Providence Square, opposite to Bank of Maharashtra, Pukkattupady, Kochi, Keralam 683561",
   geo: { lat: 10.0466, lng: 76.3651 }, // TODO: approximate, confirm from the Maps pin
 
-  phone: "", // TODO: e.g. "+91 98xxxxxxxx"
-  whatsapp: "", // TODO: digits only with country code, e.g. "9198xxxxxxxx"
+  phone: "+91 79075 97195",
+  whatsapp: "917907597195",
   email: "", // TODO
   instagram: "", // TODO: full URL
   facebook: "", // TODO: full URL

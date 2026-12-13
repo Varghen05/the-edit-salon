@@ -234,6 +234,11 @@ export default function FlowNav() {
             >
               Directions
             </a>
+            {site.phone && (
+              <a href={`tel:${site.phone.replace(/\s/g, "")}`} tabIndex={open ? 0 : -1} className="btn flex-1">
+                Call
+              </a>
+            )}
             {wa && (
               <a
                 href={wa}

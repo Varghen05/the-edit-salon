@@ -37,6 +37,11 @@ export default function CtaFooter({ logoSvg }: { logoSvg: string }) {
                 {h.days} · {h.time}
               </p>
             ))}
+            {site.phone && (
+              <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="mt-3 block text-silver/75 transition-colors hover:text-silver">
+                Call {site.phone}
+              </a>
+            )}
             {wa && (
               <a href={wa} target="_blank" rel="noreferrer" className="mt-3 inline-block text-gold-hi">
                 WhatsApp us
