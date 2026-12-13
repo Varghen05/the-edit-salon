@@ -14,7 +14,7 @@ type Photo = { src: string; w: number; h: number; caption: string };
 
 const wide: Photo[] = [
   { src: "/images/opening/ribbon-family.jpg", w: 1800, h: 1071, caption: "Family and friends inside the new salon" },
-  { src: "/images/opening/chenda-melam.jpg", w: 1800, h: 1011, caption: "Chenda melam to welcome everyone" },
+  { src: "/images/opening/chenda-melam.jpg", w: 1800, h: 1011, caption: "Pandi melam to welcome everyone" },
 ];
 const tall: Photo[] = [
   { src: "/images/opening/founders-with-guest.jpg", w: 1199, h: 1800, caption: "Rekha and Saranya with a guest" },
