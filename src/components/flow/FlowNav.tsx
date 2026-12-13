@@ -10,7 +10,7 @@ const links = [
   { href: "#services", id: "services", label: "Services" },
   { href: "#founders", id: "founders", label: "Founders" },
   { href: "#studio", id: "studio", label: "Studio" },
-  { href: "#prices", id: "prices", label: "Prices" },
+  { href: "#menu", id: "menu", label: "Menu" },
   { href: "#contact", id: "contact", label: "Visit" },
 ];
 

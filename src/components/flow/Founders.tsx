@@ -51,7 +51,7 @@ export default function Founders() {
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         // ---- portrait
         gsap.from(".fd-card", { rotateY: -22, rotateX: 6, opacity: 0, y: 50, duration: 1.6, ease: "expo.out", scrollTrigger: { trigger: root.current, start: "top 70%" } });
-        gsap.fromTo(".fd-photo", { scale: 1 }, { scale: 1.09, duration: 9, ease: "sine.inOut", yoyo: true, repeat: -1 });
+        gsap.fromTo(".fd-photo", { scale: 1 }, { scale: 1.04, duration: 9, ease: "sine.inOut", yoyo: true, repeat: -1 });
         gsap.fromTo(".fd-shine", { xPercent: -50 }, { xPercent: 450, duration: 1.8, ease: "power2.inOut", repeat: -1, repeatDelay: 4.5, delay: 2 });
         gsap.to(".fd-tag", { y: -7, duration: 2.8, ease: "sine.inOut", yoyo: true, repeat: -1 });
         gsap.from(".fd-badge", { scale: 0, rotate: -120, opacity: 0, duration: 1.4, ease: "back.out(1.6)", delay: 0.4, scrollTrigger: { trigger: root.current, start: "top 70%" } });
@@ -156,10 +156,10 @@ export default function Founders() {
             ))}
           </div>
 
-          <div ref={card} className="fd-card glass relative mx-auto max-w-[420px] rounded-[36px] p-3" style={{ transformStyle: "preserve-3d" }}>
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[28px] bg-[linear-gradient(160deg,#f3c6c9,#d9a27e_55%,#5a2a52)]">
+          <div ref={card} className="fd-card glass relative mx-auto max-w-[420px] lg:max-w-[min(420px,calc((100svh-170px)/1.5))] rounded-[36px] p-3" style={{ transformStyle: "preserve-3d" }}>
+            <div className="relative aspect-[2/3] overflow-hidden rounded-[28px] bg-[linear-gradient(160deg,#f3c6c9,#d9a27e_55%,#5a2a52)]">
               <div className="fd-photo absolute inset-0">
-                <Image src="/images/owners.png" alt="Rekha and Saranya, founders of THE EDIT" fill sizes="(max-width: 1024px) 90vw, 420px" className="object-contain object-bottom" />
+                <Image src="/images/founders.jpg" alt="Rekha and Saranya, founders of THE EDIT" fill sizes="(max-width: 1024px) 90vw, 420px" className="object-cover" />
               </div>
               <span aria-hidden className="fd-shine pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/40 to-transparent" />
             </div>

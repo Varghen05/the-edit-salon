@@ -53,22 +53,22 @@ export const services: {
     key: "hair",
     img: "/images/studio/hair-styling.jpg",
     title: "Hair",
-    line: "Cut · Colour · Care",
+    line: "Cut · Colour · Treatments",
     body: "Precision cuts, considered colour and nourishing rituals, shaped around your face, texture and lifestyle.",
   },
   {
     key: "skin",
     img: "/images/studio/skin-mask.jpg",
     title: "Skin",
-    line: "Facials · Rituals",
+    line: "Facials · De-Tan · Clean Up",
     body: "Facials and skin-care rituals tailored to what your skin needs today, not a one-size routine.",
   },
   {
     key: "beauty",
     img: "/images/studio/beauty-brush.jpg",
     title: "Beauty",
-    line: "Occasion · Make-up",
-    body: "Thoughtful finishing touches for the moments that matter, from everyday polish to celebrations.",
+    line: "Threading · Waxing",
+    body: "Neat threading and waxing for smooth, well-shaped finishing.",
   },
   {
     key: "nails",
@@ -81,58 +81,94 @@ export const services: {
     key: "grooming",
     img: "/images/studio/groom-beard.jpg",
     title: "Grooming",
-    line: "Beard · Fade · Finish",
+    line: "Men's Cut · Colour · Spa",
     body: "Modern grooming, beard sculpting and sharp finishing for a look that holds all week.",
   },
 ];
 
-// TODO: indicative prices carried over from the prototype. Replace with the approved menu.
-export const priceMenu: {
+// The salon's service list, taken from the owners' price list. Prices are left out on purpose.
+export const serviceMenu: {
+  key: ServiceKey;
   group: string;
+  note: string;
   img: string;
-  items: { name: string; price: string; note?: string }[];
+  sections: { title: string; items: string[] }[];
 }[] = [
   {
-    group: "Hair & Styling",
+    key: "hair",
+    group: "Hair",
+    note: "Ladies",
     img: "/images/studio/hair-curl.jpg",
-    items: [
-      { name: "Haircut & finish", price: "₹499" },
-      { name: "Wash & blow-dry", price: "₹399" },
-      { name: "Hair spa", price: "₹999" },
-      { name: "Hair colour", price: "₹1,499" },
-      { name: "Keratin / smoothening", price: "On consultation" },
+    sections: [
+      { title: "Haircut", items: ["Straight Cut", "V or U Cut", "Bob Cut", "Layer Cut", "Butterfly Cut", "Advance Haircut"] },
+      { title: "Hair Setting", items: ["Wash & Blow-dry Setting", "Blow-dry Setting (No Wash)", "Ironing / Curling"] },
+      { title: "Hair Colouring", items: ["Root Touch-up", "Root Touch-up (Ammonia Free)", "Highlights (per streak)", "Global Colouring", "Fashion Global", "Ombre", "Balayage"] },
+      { title: "Hair Treatments", items: ["Keratin", "Silk (Protein)", "Botox (Copobana)", "Botox (MK)", "Nanoplasty"] },
+      { title: "Hair Smoothening", items: ["Full Smoothening", "Crown", "Root"] },
+      { title: "Hair Spa", items: ["L'Oréal", "Raaga"] },
+      { title: "Anti-Dandruff Treatment", items: ["Krone", "Brillare"] },
     ],
   },
   {
-    group: "Skin & Beauty",
+    key: "skin",
+    group: "Skin",
+    note: "Facials & care",
     img: "/images/studio/skin-massage.jpg",
-    items: [
-      { name: "Express facial", price: "₹799" },
-      { name: "Signature facial", price: "₹1,499" },
-      { name: "Threading / waxing", price: "₹99" },
-      { name: "Make-up", price: "On consultation" },
-      { name: "Bridal / occasion styling", price: "On consultation" },
+    sections: [
+      { title: "Facials", items: ["Mixed Fruit", "Papaya Orange"] },
+      { title: "Aroma Facials (with Galvanic)", items: ["Skin Glow", "Pearl", "Gold", "Diamond", "Bridal Glow", "Vitamin C"] },
+      { title: "Nature's Facials", items: ["Papaya", "Fruit", "Anti-Pigmentation", "Anti-Ageing", "Pearl"] },
+      { title: "O3+ Facials", items: ["Bridal Oxygenating", "Bridal Glow", "Bridal Vitamin C"] },
+      { title: "Shahnaz Facials", items: ["Veg Peel", "Normal", "Pearl", "Gold (with Galvanic)"] },
+      { title: "Sea Soul Facials", items: ["Dead Sea Mineral", "Gold Moroccan Vitamin C"] },
+      { title: "Advanced Facials", items: ["HydraFacial", "Korean Glass Facial"] },
+      { title: "Clean Up", items: ["Under-eye", "Normal", "Sea Soul"] },
+      { title: "Bleach", items: ["Herbal", "Oxy", "Nature's Protein"] },
+      { title: "De-Tan", items: ["Face & Neck (Natures)", "Face & Neck (Raaga)", "Under Arms", "Half Arms", "Full Arms", "Half Legs", "Full Legs", "Full Body"] },
     ],
   },
   {
+    key: "beauty",
+    group: "Beauty",
+    note: "Threading & waxing",
+    img: "/images/studio/beauty-brush.jpg",
+    sections: [
+      { title: "Threading", items: ["Eyebrows", "Upper Lip", "Chin", "Forehead", "Side Burns", "Full Face"] },
+      { title: "Waxing (Normal or Rica)", items: ["Upper Lip", "Chin", "Side Burns", "Underarms", "Half Arm", "Full Arm", "Half Leg", "Full Leg", "Full Body"] },
+    ],
+  },
+  {
+    key: "nails",
     group: "Nails",
+    note: "Manicure & pedicure",
     img: "/images/studio/nails-pink.jpg",
-    items: [
-      { name: "Manicure", price: "₹399" },
-      { name: "Pedicure", price: "₹599" },
+    sections: [
+      { title: "Manicure", items: ["Express", "Normal", "Organic Essentials", "Spa", "O3+", "Raaga Crystal"] },
+      { title: "Pedicure", items: ["Express", "Normal", "Organic Essentials", "Spa", "O3+", "Raaga Crystal", "Paraffin Wax"] },
     ],
   },
   {
-    group: "Grooming",
+    key: "grooming",
+    group: "Men",
+    note: "Grooming",
     img: "/images/studio/groom-chair.jpg",
-    items: [
-      { name: "Classic haircut", price: "₹299" },
-      { name: "Beard trim & shape", price: "₹199" },
-      { name: "Haircut + beard", price: "₹449" },
-      { name: "Head massage", price: "₹299" },
+    sections: [
+      { title: "Haircut", items: ["Men's Haircut", "Kids' Haircut", "Beard"] },
+      { title: "Hair Colouring", items: ["L'Oréal", "Schwarzkopf", "Highlights", "Ammonia Free", "Beard Colour"] },
+      { title: "Hair Smoothening", items: ["Men's Smoothening"] },
+      { title: "Hair Spa", items: ["L'Oréal", "Raaga"] },
+      { title: "Anti-Dandruff Treatment", items: ["Krone", "Brillare"] },
+      { title: "Massage", items: ["Head Massage", "Oil Massage (Navaratna)", "Oil Massage (Almond)"] },
     ],
   },
 ];
+
+// Flat form kept for the older section components that are no longer on the page
+export const priceMenu: { group: string; img: string; items: { name: string; price: string; note?: string }[] }[] = serviceMenu.map((g) => ({
+  group: g.group,
+  img: g.img,
+  items: g.sections.flatMap((s) => s.items.map((name) => ({ name, price: "" }))),
+}));
 
 export const owners = [
   { name: "Rekha", role: "Co-founder" },
@@ -239,8 +275,8 @@ export const faqs = [
     a: "Yes. We're a unisex salon, with hair, skin, beauty, nail and grooming services for every guest.",
   },
   {
-    q: "Why do some prices say 'on consultation'?",
-    a: "Treatments like keratin, colour and bridal styling depend on hair length, products and the look you want. We'll give you a clear quote before we begin.",
+    q: "How much do the services cost?",
+    a: "It depends on the service, the products and your hair length. Ask us when you book or at the salon, and we'll tell you the price before we begin.",
   },
   {
     q: "Where are you located?",

@@ -7,17 +7,9 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { ArrowUpRight } from "../icons";
 import Ribbon from "../three/Ribbon";
-import { services, priceMenu } from "@/lib/site";
+import { services } from "@/lib/site";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
-
-const fromPrice: Record<string, string> = {
-  hair: priceMenu[0].items[0].price,
-  skin: priceMenu[1].items[0].price,
-  beauty: priceMenu[1].items[2].price,
-  nails: priceMenu[2].items[0].price,
-  grooming: priceMenu[3].items[0].price,
-};
 
 /**
  * The services on a 3D carousel, the same on every screen. Five glass cards stand on a ring
@@ -109,7 +101,7 @@ export default function ServiceRing() {
         <div aria-hidden className="ring-title pointer-events-none absolute top-[58%] left-1/2 -translate-x-1/2 -translate-y-1/2 font-serif text-[22vw] leading-none whitespace-nowrap text-silver/[0.05] lg:text-[15vw]" />
         <div className="absolute top-[63%] left-1/2 h-0 w-0" style={{ transformStyle: "preserve-3d" }}>
           {services.map((s) => (
-            <a key={s.key} href="#prices" className="ring-card glass group absolute top-0 left-0 block w-[min(200px,54vw)] overflow-hidden rounded-[26px] p-2.5 lg:w-[290px] lg:rounded-[30px] lg:p-3" style={{ backfaceVisibility: "hidden" }}>
+            <a key={s.key} href="#menu" onClick={() => window.dispatchEvent(new CustomEvent("menu-tab", { detail: s.key }))} className="ring-card glass group absolute top-0 left-0 block w-[min(200px,54vw)] overflow-hidden rounded-[26px] p-2.5 lg:w-[290px] lg:rounded-[30px] lg:p-3" style={{ backfaceVisibility: "hidden" }}>
               <div className="relative h-[clamp(110px,20svh,230px)] overflow-hidden rounded-[18px] lg:rounded-[22px]">
                 <Image src={s.img} alt={`${s.title} at THE EDIT`} fill sizes="(max-width: 1024px) 200px, 290px" loading="eager" className="object-cover transition-transform duration-700 group-hover:scale-105" />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#1b0f1f]/70 to-transparent" />
@@ -122,7 +114,6 @@ export default function ServiceRing() {
                   </span>
                 </div>
                 <p className="mt-1 text-[0.8rem] text-silver/60 lg:mt-1.5 lg:text-sm">{s.line}</p>
-                <p className="mt-2.5 text-[0.8rem] text-gold-hi lg:mt-3 lg:text-sm">from {fromPrice[s.key]}</p>
               </div>
             </a>
           ))}

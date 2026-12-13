@@ -4,7 +4,7 @@ import { useState } from "react";
 import SplitReveal from "../motion/SplitReveal";
 import Reveal from "../motion/Reveal";
 import Image from "next/image";
-import { priceMenu, services, site, whatsappLink } from "@/lib/site";
+import { serviceMenu, services, site, whatsappLink } from "@/lib/site";
 import { ArrowUpRight } from "../icons";
 
 type Form = { name: string; phone: string; service: string; date: string; time: string; guests: string; notes: string };
@@ -87,13 +87,17 @@ export default function Booking() {
             <span className="label">Service *</span>
             <select required className="field" value={form.service} onChange={set("service")}>
               <option value="">Choose a service</option>
-              {priceMenu.map((g) => (
-                <optgroup key={g.group} label={g.group}>
-                  {g.items.map((i) => (
-                    <option key={i.name}>{i.name}</option>
-                  ))}
-                </optgroup>
-              ))}
+              {serviceMenu.flatMap((g) =>
+                g.sections.map((sec) => (
+                  <optgroup key={`${g.key}-${sec.title}`} label={`${g.group} · ${sec.title}`}>
+                    {sec.items.map((name) => (
+                      <option key={name} value={`${g.group} · ${sec.title}: ${name}`}>
+                        {name}
+                      </option>
+                    ))}
+                  </optgroup>
+                )),
+              )}
               <optgroup label="Not sure yet">
                 {services.map((s) => (
                   <option key={s.key}>{s.title} consultation</option>
